@@ -1,0 +1,4 @@
+dmr_id	chrom	start	end	mod_code	direction	n_segments	segment_ids	mean_delta_methfrac	weighted_delta_methfrac	max_abs_delta_methfrac	case_methylated_calls	case_canonical_calls	case_informative_calls	control_methylated_calls	control_canonical_calls	control_informative_calls	min_q_value	passes_filters	filter_reasons
+chr1:0-250:m	chr1	0	250	m	hyper	2	chr1:0-100,chr1:150-250	0.70000000	0.70000000	0.80000000	17	3	20	3	17	20	0.00765334	true	PASS
+chr1:500-600:m	chr1	500	600	m	hypo	1	chr1:500-600	-0.60000000	-0.60000000	0.60000000	2	8	10	8	2	10	0.03221979	true	PASS
+chr1:1500-1600:u	chr1	1500	1600	u	hyper	1	chr1:1500-1600	0.60000000	0.60000000	0.60000000	8	2	10	2	8	10	0.03221979	true	PASS

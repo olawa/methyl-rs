@@ -160,4 +160,33 @@ methylartist-rs dmr-plots \
   --merged-dmr case_vs_control.merged.dmr.tsv \
   --out-dir qc/
 ```
+
+## `export-rsnap`
+
+`export-rsnap` is a TSV-only export layer for rsnap-style track files:
+
+- it consumes `dmr` TSV output and optional merged DMR TSV output
+- it does not read BAM/CRAM, FASTA, bedMethyl, or segmeth TSVs
+- it writes standard BED and bedGraph files that can be loaded by rsnap or inspected directly
+- it does not perform any new statistical testing or visualization
+
+Current outputs:
+
+- `<out-prefix>.dmr.candidates.bed`
+- `<out-prefix>.dmr.delta.bedgraph`
+- `<out-prefix>.dmr.neglog10q.bedgraph`
+- `<out-prefix>.dmr.merged.bed` when `--merged-dmr` is supplied
+- `<out-prefix>.dmr.merged_delta.bedgraph` when `--merged-dmr` is supplied
+
+Use `--passing-only` to skip rows where `passes_filters != true`.
+
+Example:
+
+```bash
+methylartist-rs export-rsnap \
+  --dmr case_vs_control.dmr.tsv \
+  --merged-dmr case_vs_control.merged.dmr.tsv \
+  --out-prefix sample \
+  --passing-only
+```
 # methyl-rs

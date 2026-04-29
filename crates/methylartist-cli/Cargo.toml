@@ -1,0 +1,15 @@
+[package]
+name = "methylartist-cli"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+kuva = "0.1"
+methylartist-core = { path = "../methylartist-core" }
+plotters = "0.3"
+rust-htslib = "0.48"
+
+[dev-dependencies]
+tempfile = "3"

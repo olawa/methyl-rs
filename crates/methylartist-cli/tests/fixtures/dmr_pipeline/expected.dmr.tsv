@@ -1,0 +1,9 @@
+seg_id	chrom	start	end	name	mod_code	case_methfrac	control_methfrac	delta_methfrac	abs_delta_methfrac	direction	case_methylated_calls	case_canonical_calls	case_informative_calls	case_informative_reads	control_methylated_calls	control_canonical_calls	control_informative_calls	control_informative_reads	case_called_motif_fraction	control_called_motif_fraction	p_value	q_value	odds_ratio	case_passes_density_filter	control_passes_density_filter	passes_filters	filter_reason
+chr1:0-100	chr1	0	100	segA	m	0.80000000	0.20000000	0.60000000	0.60000000	hyper	8	2	10	3	2	8	10	3	NA	NA	2.301413756522e-2	3.221979259131e-2	1.600000000000e1	true	true	true	PASS
+chr1:150-250	chr1	150	250	segB	m	0.90000000	0.10000000	0.80000000	0.80000000	hyper	9	1	10	3	1	9	10	3	NA	NA	1.093333910671e-3	7.653337374700e-3	8.100000000000e1	true	true	true	PASS
+chr1:500-600	chr1	500	600	segC	m	0.20000000	0.80000000	-0.60000000	0.60000000	hypo	2	8	10	3	8	2	10	3	NA	NA	2.301413756522e-2	3.221979259131e-2	6.250000000000e-2	true	true	true	PASS
+chr1:700-800	chr1	700	800	segD	m	0.60000000	0.50000000	0.10000000	0.10000000	hyper	6	4	10	3	5	5	10	3	NA	NA	1.000000000000e0	1.000000000000e0	1.500000000000e0	true	true	false	LOW_ABS_DELTA
+chr1:900-1000	chr1	900	1000	segE	m	0.80000000	0.20000000	0.60000000	0.60000000	hyper	8	2	10	3	2	8	10	3	NA	NA	2.301413756522e-2	3.221979259131e-2	1.600000000000e1	false	true	false	DENSITY_FAIL
+chr1:1100-1200	chr1	1100	1200	segF	m	0.60000000	0.40000000	0.20000000	0.20000000	hyper	6	4	10	3	4	6	10	3	NA	NA	6.562817986967e-1	7.656620984794e-1	2.250000000000e0	true	true	false	LOW_ABS_DELTA
+chr1:1300-1400	chr1	1300	1400	segG	m	NA	NA	NA	NA	none	0	0	0	0	0	0	0	0	NA	NA	NA	NA	NA	true	true	false	NO_INFORMATIVE_CALLS
+chr1:1500-1600	chr1	1500	1600	segH	u	0.80000000	0.20000000	0.60000000	0.60000000	hyper	8	2	10	3	2	8	10	3	NA	NA	2.301413756522e-2	3.221979259131e-2	1.600000000000e1	true	true	true	PASS

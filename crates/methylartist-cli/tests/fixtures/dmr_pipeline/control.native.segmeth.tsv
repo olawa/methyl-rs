@@ -1,0 +1,9 @@
+chrom	start	end	name	mod_code	phase	methylated_calls	canonical_calls	ambiguous_calls	informative_calls	read_count	informative_read_count	highmeth_read_count	lowmeth_read_count	mixed_read_count	ambiguous_only_read_count	weak_read_count	methylated_read_count	canonical_read_count	ambiguous_read_count	methylation_fraction	motif_count	called_motif_count	called_motif_fraction	passes_density_filter	density_filter_reason
+chr1	0	100	segA	m	all	2	8	0	10	3	3	0	0	0	0	0	0	0	0	0.20000000	0	0	NA	true	PASS
+chr1	150	250	segB	m	all	1	9	0	10	3	3	0	0	0	0	0	0	0	0	0.10000000	0	0	NA	true	PASS
+chr1	500	600	segC	m	all	8	2	0	10	3	3	0	0	0	0	0	0	0	0	0.80000000	0	0	NA	true	PASS
+chr1	700	800	segD	m	all	5	5	0	10	3	3	0	0	0	0	0	0	0	0	0.50000000	0	0	NA	true	PASS
+chr1	900	1000	segE	m	all	2	8	0	10	3	3	0	0	0	0	0	0	0	0	0.20000000	0	0	NA	true	PASS
+chr1	1100	1200	segF	m	all	4	6	0	10	3	3	0	0	0	0	0	0	0	0	0.40000000	0	0	NA	true	PASS
+chr1	1300	1400	segG	m	all	0	0	0	0	3	0	0	0	0	0	0	0	0	0	NA	0	0	NA	true	PASS
+chr1	1500	1600	segH	u	all	2	8	0	10	3	3	0	0	0	0	0	0	0	0	0.20000000	0	0	NA	true	PASS

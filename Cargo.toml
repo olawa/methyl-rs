@@ -1,0 +1,7 @@
+[workspace]
+members = [
+    "crates/methylartist-core",
+    "crates/methylartist-cli",
+]
+resolver = "2"
+

@@ -1,0 +1,15 @@
+metric	value
+segment_count	3
+methylated_calls	2
+canonical_calls	3
+ambiguous_calls	1
+informative_calls	5
+highmeth_read_count	1
+lowmeth_read_count	1
+mixed_read_count	1
+ambiguous_only_read_count	1
+weak_read_count	0
+density_pass_count	2
+density_fail_count	1
+density_reason_LOW_INFORMATIVE_CALLS	1
+density_reason_PASS	2

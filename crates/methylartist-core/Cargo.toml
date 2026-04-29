@@ -1,0 +1,16 @@
+[package]
+name = "methylartist-core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1"
+thiserror = "1"
+rust-htslib = "0.48"
+clap = { version = "4", features = ["derive"] }
+tempfile = "3"
+flate2 = "1"
+rayon = "1"
+
+[dev-dependencies]
+assert_cmd = "2"
