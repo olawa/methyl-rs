@@ -54,6 +54,7 @@ Compatibility notes:
 - it reports a non-destructive density audit with motif counts, called-position counts, and a pass/fail reason
 - it never drops BED rows based on density thresholds
 - it can consume modkit-style bedMethyl input with `--bedmethyl`
+- bedMethyl mode reconstructs call counts from coverage and percent methylation, so read-class columns are pseudo-read summaries rather than molecule-level BAM read classes
 - unindexed gzipped bedMethyl genomic windows are processed in one sorted pass with per-bin counts
 - `--threads` parallelizes BAM-backed interval processing only; bedMethyl streaming stays serial to preserve a single pass
 - `--summary` writes runtime counters to stderr after the run completes
@@ -93,8 +94,8 @@ Missing numeric values such as `NA` and `NaN` are skipped from numeric histogram
 - it matches case/control rows by `chrom`, `start`, `end`, and `mod_code`
 - it emits all matched case rows with non-destructive `passes_filters` and `filter_reason` columns
 - missing control rows are treated as hard errors in this first version
-- it does not compute p-values, FDR, smoothing, group-level statistics, or plots yet
-- it now annotates each row with Fisher exact `p_value`, Benjamini-Hochberg `q_value`, and `odds_ratio`
+- it annotates each row with Fisher exact `p_value`, Benjamini-Hochberg `q_value`, and `odds_ratio`
+- it does not compute smoothing, group-level statistics, or plots
 - `--max-q-value` adds an optional `HIGH_Q_VALUE` filter after the existing deterministic thresholds
 
 Example:

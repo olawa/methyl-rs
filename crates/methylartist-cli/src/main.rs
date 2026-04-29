@@ -13,6 +13,25 @@ enum OutputFormat {
     Methylartist,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
+enum SegMethPhaseArg {
+    All,
+    Hp1,
+    Hp2,
+    Unphased,
+}
+
+impl From<SegMethPhaseArg> for methylartist_core::aggregate::segment::SegMethPhase {
+    fn from(value: SegMethPhaseArg) -> Self {
+        match value {
+            SegMethPhaseArg::All => Self::All,
+            SegMethPhaseArg::Hp1 => Self::Hp1,
+            SegMethPhaseArg::Hp2 => Self::Hp2,
+            SegMethPhaseArg::Unphased => Self::Unphased,
+        }
+    }
+}
+
 #[derive(Parser)]
 struct Cli {
     #[command(subcommand)]
@@ -102,11 +121,11 @@ enum Cmd {
         meth_thresh: f32,
         #[arg(long, default_value_t = 0.8)]
         can_thresh: f32,
-        #[arg(long, value_enum, default_value_t = methylartist_core::aggregate::segment::SegMethPhase::All)]
-        phase: methylartist_core::aggregate::segment::SegMethPhase,
-        #[arg(long, default_value_t = 0.9)]
+        #[arg(long, value_enum, default_value_t = SegMethPhaseArg::All)]
+        phase: SegMethPhaseArg,
+        #[arg(long, default_value_t = 0.8)]
         high_meth_fraction: f64,
-        #[arg(long, default_value_t = 0.1)]
+        #[arg(long, default_value_t = 0.2)]
         low_meth_fraction: f64,
         #[arg(long, default_value_t = 1)]
         min_informative_calls_per_read: u32,
@@ -349,7 +368,7 @@ fn main() -> Result<()> {
                 motifsize,
                 meth_thresh,
                 can_thresh,
-                phase,
+                phase: phase.into(),
                 class: methylartist_core::aggregate::segment::SegmentClassOptions {
                     high_meth_fraction,
                     low_meth_fraction,

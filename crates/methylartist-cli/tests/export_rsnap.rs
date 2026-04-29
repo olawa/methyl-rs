@@ -55,10 +55,7 @@ fn export_rsnap_writes_expected_tracks() -> Result<()> {
     }
 
     for (actual, expected) in [
-        (
-            "sample.dmr.candidates.bed",
-            "expected.dmr.candidates.bed",
-        ),
+        ("sample.dmr.candidates.bed", "expected.dmr.candidates.bed"),
         ("sample.dmr.delta.bedgraph", "expected.dmr.delta.bedgraph"),
         (
             "sample.dmr.neglog10q.bedgraph",
@@ -75,6 +72,9 @@ fn export_rsnap_writes_expected_tracks() -> Result<()> {
             fs::read_to_string(fixture_path(expected))?
         );
     }
+
+    let q = fs::read_to_string(out_prefix.with_file_name("sample.dmr.neglog10q.bedgraph"))?;
+    assert!(!q.contains("1300\t1400"));
     Ok(())
 }
 
@@ -118,6 +118,22 @@ fn export_rsnap_skips_na_q_and_clamps_zero_q() -> Result<()> {
     let q = fs::read_to_string(out_prefix.with_file_name("sample.dmr.neglog10q.bedgraph"))?;
     assert_eq!(q.lines().count(), 1);
     assert!(q.contains("300"));
+    Ok(())
+}
+
+#[test]
+fn export_rsnap_clamps_bed_score_to_1000() -> Result<()> {
+    let dir = tempfile::tempdir()?;
+    let dmr = dir.path().join("high.tsv");
+    let out_prefix = dir.path().join("sample");
+    fs::write(
+        &dmr,
+        "seg_id\tchrom\tstart\tend\tname\tmod_code\tcase_methfrac\tcontrol_methfrac\tdelta_methfrac\tabs_delta_methfrac\tdirection\tcase_methylated_calls\tcase_canonical_calls\tcase_informative_calls\tcase_informative_reads\tcontrol_methylated_calls\tcontrol_canonical_calls\tcontrol_informative_calls\tcontrol_informative_reads\tcase_called_motif_fraction\tcontrol_called_motif_fraction\tp_value\tq_value\todds_ratio\tcase_passes_density_filter\tcontrol_passes_density_filter\tpasses_filters\tfilter_reason\nchr1:0-100\tchr1\t0\t100\tseg\tm\t0.50000000\t0.50000000\t2.40000000\t2.40000000\thyper\t5\t5\t10\t3\t1\t9\t10\t3\tNA\tNA\t1.000000000000e-01\t1.000000000000e-02\t1.000000000000e0\ttrue\ttrue\ttrue\tPASS\n",
+    )?;
+    let output = run_export_rsnap(&dmr, None, &out_prefix, false)?;
+    assert!(output.status.success());
+    let bed = fs::read_to_string(out_prefix.with_file_name("sample.dmr.candidates.bed"))?;
+    assert!(bed.contains("\t1000\t."));
     Ok(())
 }
 

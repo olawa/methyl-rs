@@ -3,6 +3,7 @@ use anyhow::{bail, Result};
 #[derive(Clone, Debug, PartialEq)]
 pub struct MmSubtag {
     pub mod_code: char,
+    // Parsed for completeness; methylartist compatibility currently does not filter by MM strand.
     pub strand: char,
     pub base: char,
     pub skips: Vec<usize>,

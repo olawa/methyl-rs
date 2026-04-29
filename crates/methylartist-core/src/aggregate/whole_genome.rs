@@ -229,7 +229,7 @@ pub fn run_wgmeth(
         }
         results.sort_by_key(|result| result.index);
         for result in results {
-            for row in result.rows {
+            for row in &result.rows {
                 write_rows(row, &mut dss_writer, &mut bed_writer)?;
             }
         }
@@ -238,10 +238,16 @@ pub fn run_wgmeth(
         for job in jobs {
             let result = process_window_job(&job, &mut bam, fasta, &opts)?;
             runtime.merge(result.counters);
-            for row in result.rows {
+            for row in &result.rows {
                 write_rows(row, &mut dss_writer, &mut bed_writer)?;
             }
         }
+    }
+    if let Some(w) = dss_writer.as_mut() {
+        w.flush()?;
+    }
+    if let Some(w) = bed_writer.as_mut() {
+        w.flush()?;
     }
     if opts.summary {
         runtime.write_stderr(started.elapsed());
@@ -362,7 +368,7 @@ fn process_window_job(
 }
 
 fn write_rows(
-    row: WgMethCounts,
+    row: &WgMethCounts,
     dss_writer: &mut Option<BufWriter<File>>,
     bed_writer: &mut Option<BufWriter<File>>,
 ) -> Result<()> {

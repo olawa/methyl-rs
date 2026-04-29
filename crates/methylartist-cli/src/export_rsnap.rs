@@ -41,7 +41,11 @@ pub fn run_export_rsnap(
     opts: ExportRsnapOptions,
 ) -> Result<()> {
     let dmr_rows = read_dmr_rows(dmr_path)?;
-    write_candidate_bed(&dmr_rows, &format!("{out_prefix}.dmr.candidates.bed"), &opts)?;
+    write_candidate_bed(
+        &dmr_rows,
+        &format!("{out_prefix}.dmr.candidates.bed"),
+        &opts,
+    )?;
     write_candidate_bedgraph(
         &dmr_rows,
         &format!("{out_prefix}.dmr.delta.bedgraph"),
@@ -120,7 +124,8 @@ fn read_dmr_rows(path: &str) -> Result<Vec<DmrRow>> {
 }
 
 fn read_merged_rows(path: &str) -> Result<Vec<MergedRow>> {
-    let text = fs::read_to_string(path).with_context(|| format!("reading merged DMR TSV {path}"))?;
+    let text =
+        fs::read_to_string(path).with_context(|| format!("reading merged DMR TSV {path}"))?;
     let mut lines = text.lines();
     let header = lines
         .next()

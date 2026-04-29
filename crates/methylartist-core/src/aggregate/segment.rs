@@ -22,7 +22,7 @@ pub struct Segment {
     pub strand: Option<char>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, clap::ValueEnum)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SegMethPhase {
     All,
     Hp1,
@@ -88,8 +88,8 @@ pub struct SegmentClassOptions {
 impl Default for SegmentClassOptions {
     fn default() -> Self {
         Self {
-            high_meth_fraction: 0.9,
-            low_meth_fraction: 0.1,
+            high_meth_fraction: 0.8,
+            low_meth_fraction: 0.2,
             min_informative_calls_per_read: 1,
         }
     }
@@ -608,6 +608,8 @@ impl BedMethylSegmentAccum {
     fn add_row(&mut self, row: &BedMethylRow) {
         self.call_positions.insert(row.pos0);
         self.informative_positions.insert(row.pos0);
+        // bedMethyl stores coverage and percent methylation, so counts and
+        // read-profile classes here are reconstructed pseudo-read summaries.
         let meth_count = (row.coverage as f64 * row.methfrac).floor() as u64;
         let unmeth_count = row.coverage.saturating_sub(meth_count);
         self.total_coverage += row.coverage;

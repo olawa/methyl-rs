@@ -1,4 +1,6 @@
 use anyhow::Result;
+mod common;
+use common::{make_tempdir, record_with_tags, write_bam, write_fasta};
 use flate2::{write::GzEncoder, Compression};
 use methylartist_core::aggregate::segment::{
     compute_density_audit, parse_bed_segments, run_segmeth, summarize_segment_calls,
@@ -6,7 +8,6 @@ use methylartist_core::aggregate::segment::{
     SegmentClassOptions, SegmentOutputFormat,
 };
 use methylartist_core::calls::{MethCall, MethState};
-use methylartist_core::test_utils::{make_tempdir, record_with_tags, write_bam, write_fasta};
 use rust_htslib::bam::header::HeaderRecord;
 use rust_htslib::bam::record::Aux;
 use rust_htslib::bam::Header;

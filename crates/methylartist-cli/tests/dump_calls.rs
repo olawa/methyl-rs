@@ -1,5 +1,6 @@
 use anyhow::Result;
-use methylartist_core::test_utils::{make_tempdir, sam_to_record, write_bam, write_fasta};
+mod common;
+use common::{make_tempdir, sam_to_record, write_bam, write_fasta};
 use rust_htslib::bam::header::HeaderRecord;
 use rust_htslib::bam::record::Aux;
 use rust_htslib::bam::Header;

@@ -1,7 +1,8 @@
 use anyhow::Result;
+mod common;
+use common::{make_tempdir, record_with_tags, write_bam, write_fasta};
 use methylartist_core::bam::meth_iter::parse_methbam;
 use methylartist_core::calls::{format_tsv, meth_state_int, MethState};
-use methylartist_core::test_utils::{make_tempdir, record_with_tags, write_bam, write_fasta};
 use rust_htslib::bam::header::HeaderRecord;
 use rust_htslib::bam::record::Aux;
 use rust_htslib::bam::{Format, Header, Writer};
