@@ -73,6 +73,7 @@ The command currently focuses on methylated, canonical, and ambiguous read/call 
 - it does not read BAM/CRAM files or rerun methylation extraction
 - it writes static SVG plots using Kuva
 - it writes `summary.tsv` with aggregate QC counts
+- `summary.tsv` includes mean, median, and weighted-global methylation fraction summaries for the native `segmeth` table
 
 Current outputs:
 

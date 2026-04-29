@@ -44,6 +44,10 @@ fn qc_plots_cli_writes_svg_outputs_and_summary() -> Result<()> {
     assert!(summary.contains("informative_calls\t5\n"));
     assert!(summary.contains("density_pass_count\t2\n"));
     assert!(summary.contains("density_fail_count\t1\n"));
+    assert!(summary.contains("methylation_fraction_count\t2\n"));
+    assert!(summary.contains("mean_segment_methylation_fraction\t0.33333334\n"));
+    assert!(summary.contains("median_segment_methylation_fraction\t0.33333334\n"));
+    assert!(summary.contains("weighted_global_methylation_fraction\t0.40000000\n"));
     assert!(summary.contains("density_reason_LOW_INFORMATIVE_CALLS\t1\n"));
     Ok(())
 }

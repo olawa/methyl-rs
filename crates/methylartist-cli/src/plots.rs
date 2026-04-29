@@ -45,6 +45,10 @@ struct QcSummary {
     density_pass_count: usize,
     density_fail_count: usize,
     density_reasons: BTreeMap<String, usize>,
+    mean_segment_methylation_fraction: Option<f64>,
+    median_segment_methylation_fraction: Option<f64>,
+    weighted_global_methylation_fraction: Option<f64>,
+    methylation_fraction_count: usize,
 }
 
 pub fn run_qc_plots(segmeth_path: &str, out_dir: &str) -> Result<()> {
@@ -54,10 +58,16 @@ pub fn run_qc_plots(segmeth_path: &str, out_dir: &str) -> Result<()> {
 
     let summary = summarize(&table);
     write_summary(&summary, &out_dir.join("summary.tsv"))?;
+    let methylation_fraction_title = format!(
+        "Segment methylation fraction (mean={}, median={}, weighted_global={})",
+        format_optional_summary(summary.mean_segment_methylation_fraction),
+        format_optional_summary(summary.median_segment_methylation_fraction),
+        format_optional_summary(summary.weighted_global_methylation_fraction),
+    );
     write_fraction_histogram(
         &values(&table.rows, |row| row.methylation_fraction),
         &out_dir.join("methylation_fraction.svg"),
-        "Segment methylation fraction",
+        &methylation_fraction_title,
         "methylation_fraction",
     )?;
     write_histogram(
@@ -225,6 +235,7 @@ fn summarize(table: &SegMethTable) -> QcSummary {
         segment_count: table.rows.len(),
         ..QcSummary::default()
     };
+    let mut methylation_fractions = Vec::new();
     for row in &table.rows {
         summary.methylated_calls += row.methylated_calls;
         summary.canonical_calls += row.canonical_calls;
@@ -244,6 +255,25 @@ fn summarize(table: &SegMethTable) -> QcSummary {
             .density_reasons
             .entry(row.density_filter_reason.clone())
             .or_insert(0) += 1;
+        if let Some(value) = row.methylation_fraction {
+            methylation_fractions.push(value);
+        }
+    }
+    methylation_fractions.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    summary.methylation_fraction_count = methylation_fractions.len();
+    if !methylation_fractions.is_empty() {
+        summary.mean_segment_methylation_fraction =
+            Some(methylation_fractions.iter().sum::<f64>() / methylation_fractions.len() as f64);
+        let mid = methylation_fractions.len() / 2;
+        summary.median_segment_methylation_fraction = if methylation_fractions.len() % 2 == 0 {
+            Some((methylation_fractions[mid - 1] + methylation_fractions[mid]) / 2.0)
+        } else {
+            Some(methylation_fractions[mid])
+        };
+    }
+    if summary.informative_calls > 0 {
+        summary.weighted_global_methylation_fraction =
+            Some(summary.methylated_calls as f64 / summary.informative_calls as f64);
     }
     summary
 }
@@ -274,6 +304,22 @@ fn write_summary(summary: &QcSummary, path: &Path) -> Result<()> {
     push("weak_read_count", summary.weak_read_count.to_string());
     push("density_pass_count", summary.density_pass_count.to_string());
     push("density_fail_count", summary.density_fail_count.to_string());
+    push(
+        "methylation_fraction_count",
+        summary.methylation_fraction_count.to_string(),
+    );
+    push(
+        "mean_segment_methylation_fraction",
+        format_optional_summary(summary.mean_segment_methylation_fraction),
+    );
+    push(
+        "median_segment_methylation_fraction",
+        format_optional_summary(summary.median_segment_methylation_fraction),
+    );
+    push(
+        "weighted_global_methylation_fraction",
+        format_optional_summary(summary.weighted_global_methylation_fraction),
+    );
     for (reason, count) in &summary.density_reasons {
         push(&format!("density_reason_{reason}"), count.to_string());
     }
@@ -372,4 +418,10 @@ fn write_violin(
         .with_y_axis_min(0.0)
         .with_y_axis_max(1.0);
     write_svg(plots, layout, path)
+}
+
+fn format_optional_summary(value: Option<f64>) -> String {
+    value
+        .map(|v| format!("{v:.8}"))
+        .unwrap_or_else(|| "NA".to_string())
 }
